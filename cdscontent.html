@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Shot Study Sheet</title>
+<meta name="claude:search" content="A study page of one shot revision videos for polity, geography, history, defence, static GK, sports, awards, science and economics. Search the list, open a video and fill in its bubble to track progress. Styled like an OMR answer sheet.">
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wght@800&family=Archivo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf6f7;--card:#fff;--text:#1c1830;--ink:#c2185b;--line:#f0b8cb;--pen:#1f2a7a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#191520;--card:#221d2b;--text:#f3edf5;--ink:#ff77a8;--line:#57384c;--pen:#9aa8ff}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#191520;--card:#221d2b;--text:#f3edf5;--ink:#ff77a8;--line:#57384c;--pen:#9aa8ff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 48px;border-left:14px solid transparent;background:repeating-linear-gradient(var(--text) 0 10px,transparent 10px 34px) left/8px 100% no-repeat}
+h1{font:800 clamp(2.3rem,10vw,4.2rem)/1 Anybody,Impact,sans-serif;color:var(--ink);margin:0 0 12px}
+.score{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+progress{width:100%;height:12px;accent-color:var(--pen)}
+input[type=search]{width:100%;margin:16px 0 8px;padding:12px;font:inherit;color:var(--text);background:var(--card);border:2px solid var(--ink);border-radius:4px}
+h2{font:800 1.3rem Anybody,Impact,sans-serif;color:var(--ink);margin:28px 0 0;padding-bottom:6px;border-bottom:3px double var(--ink)}
+ul{list-style:none;margin:0;padding:0;background:var(--card)}
+li{display:flex;align-items:center;gap:12px;padding:10px;border-bottom:1px solid var(--line)}
+li input{appearance:none;flex:none;width:30px;height:30px;margin:0;border:2px solid var(--ink);border-radius:50%;cursor:pointer}
+li input:checked{background:var(--pen);border-color:var(--pen);box-shadow:inset 0 0 0 3px var(--card)}
+li span{flex:1;font-weight:600}
+a{color:var(--card);background:var(--ink);padding:8px 14px;border-radius:99px;text-decoration:none;font-weight:600}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<h1>One Shot Study Sheet</h1>
+<p>Watch a video, then fill in its bubble.</p>
+<div class="score"><strong id="count" aria-live="polite"></strong><span id="msg"></span></div>
+<progress id="bar" value="0" aria-label="Videos completed"></progress>
+<input type="search" id="q" placeholder="Search a subject or topic" aria-label="Search a subject or topic">
+<div id="list"></div>
+<p id="none" hidden>No video matches. Try a shorter word, such as “geo”.</p>
+</main>
+<script>
+const data=[
+["Polity",[["Polity","wax1arOoBMo?si=4BNy__FTf7M2SYdH"]]],
+["Geography",[["Indian Geography","fzIL6eTvH8s?si=H95o0rrlXXttY9sO"],["World Geography","BscNGdvjd1k?si=P3ZsHj2_oLdKZZcT"],["Foreign Travellers, Seas and Straits","0obeePCdiws?si=LUFXqZPpMfzu18XW"],["Lakes, Operations, Boundaries and Zones","ZebHrhI5oGk?si=M4dM-5I_rinEQURg"],["UNESCO Sites, National Parks and Wetlands","0CYs-ezvEzk?si=CmanJJ_B_R5cFG5B"],["Census 2011","6dBU1LJMeWk?si=yjDzVA6YANio5r5b"]]],
+["History",[["History","WOKU-dxJn90?si=OjM3QWyix6h1rKOE"]]],
+["Defence",[["Defence One Shot","vddm0GpClys?si=CN6nnMNcB2PuHB4K"]]],
+["Static GK",[["Organisations and HQs","0m599hm6mzA?si=t3UWR2XGg3wif8wv"],["Days, Themes and Books","osDLYtgHZRY?si=BIC0_HlLKuFxkJS4"],["Conventions, Revolutions and Dances","vzAxGSeGSWs?si=vIsajTB2VVNfQnjD"]]],
+["Sports",[["Sports Static + Current Affairs","fxBA0B66kCs?si=gNON6MvjyVcaHH44"]]],
+["Awards",[["Important Awards and Days","juSWt3_5sqA?si=t06ZnosnsELwmpSn"]]],
+["Physics",[["Complete Physics","or9uRIA4OXc?si=u3LCepUNZz726xtL"]]],
+["Biology",[["Complete Biology","wxzsYhukiEA?si=T8n2NXuLYaQ56PBv"]]],
+["Chemistry",[["Complete Chemistry","u3tcco6d4wo?si=87GSyBIhpCkaDcLm"]]],
+["Economics",[["Complete Economics","g0X75Ab-6-o?si=-AHTOONHt6Kvnwgc"]]]];
+let done={};try{done=JSON.parse(localStorage.getItem("done"))||{}}catch(e){}
+const $=id=>document.getElementById(id);
+$("list").innerHTML=data.map(([s,v])=>`<section><h2>${s}</h2><ul>${v.map(([t,u])=>{const id=u.split("?")[0];return `<li data-k="${(s+" "+t).toLowerCase()}"><input type="checkbox" data-id="${id}" aria-label="Completed: ${t}"${done[id]?" checked":""}><span>${t}</span><a href="https://youtu.be/${u}" target="_blank" rel="noopener" aria-label="Watch ${t}">Watch</a></li>`}).join("")}</ul></section>`).join("");
+function score(){const all=[...document.querySelectorAll("li input")],n=all.filter(i=>i.checked).length;$("count").textContent=n+" of "+all.length+" done";$("bar").max=all.length;$("bar").value=n;$("msg").textContent=n==0?"Pick your first subject":n==all.length?"Syllabus complete!":(all.length-n)+" to go"}
+$("list").onchange=e=>{done[e.target.dataset.id]=e.target.checked;try{localStorage.setItem("done",JSON.stringify(done))}catch(x){}score()};
+$("q").oninput=e=>{const q=e.target.value.trim().toLowerCase();let any=false;document.querySelectorAll("section").forEach(s=>{let c=0;s.querySelectorAll("li").forEach(l=>{l.hidden=!l.dataset.k.includes(q);if(!l.hidden)c++});s.hidden=!c;any=any||c>0});$("none").hidden=any};
+score();
+</script></body></html>
